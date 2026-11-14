@@ -115,45 +115,45 @@ eval_labels = all_labels[split_point:]
 train_param = train_nb(train_docs, train_labels)
 
 # #sanity check 1: test 'great' --> check that for 'great', P(pos) > P(neg) 
-# print("Sanity Check 1")
-# pos_score_great = score_doc_label(['great'], 'pos', train_param)
-# neg_score_great = score_doc_label(['great'], 'neg', train_param)
-# print("For the word 'great':")
-# print(f"P(pos): {np.exp(pos_score_great)}")
-# print(f"P(neg): {np.exp(neg_score_great)}")
+print("Sanity Check 1")
+pos_score_great = score_doc_label(['great'], 'pos', train_param)
+neg_score_great = score_doc_label(['great'], 'neg', train_param)
+print("For the word 'great':")
+print(f"P(pos): {np.exp(pos_score_great)}")
+print(f"P(neg): {np.exp(neg_score_great)}")
 
 # #sanity check 1: test 'bad' --> check that for 'bad', P(neg) > P(pos) 
-# pos_score_bad = score_doc_label(['bad'], 'pos', train_param)
-# neg_score_bad = score_doc_label(['bad'], 'neg', train_param)
-# print("For the word 'bad':")
-# print(f"P(pos): {np.exp(pos_score_bad)}")
-# print(f"P(neg): {np.exp(neg_score_bad)}")
+pos_score_bad = score_doc_label(['bad'], 'pos', train_param)
+neg_score_bad = score_doc_label(['bad'], 'neg', train_param)
+print("For the word 'bad':")
+print(f"P(pos): {np.exp(pos_score_bad)}")
+print(f"P(neg): {np.exp(neg_score_bad)}")
 
 # print()
 
 # #sanity check 2: make sure that score_doc_label will not crash
-# print("Sanity Check 2")
-# unseen_doc = ['a', 'top-quality', 'performance']
-# pos_score__unseen = score_doc_label(unseen_doc, 'pos', train_param)
-# neg_score_unseen = score_doc_label(unseen_doc, 'neg', train_param)
-# print("For the unseen doc:")
-# print(f"P(pos): {np.exp(pos_score__unseen)}")
-# print(f"P(neg): {np.exp(neg_score_unseen)}")
+print("Sanity Check 2")
+unseen_doc = ['a', 'top-quality', 'performance']
+pos_score__unseen = score_doc_label(unseen_doc, 'pos', train_param)
+neg_score_unseen = score_doc_label(unseen_doc, 'neg', train_param)
+print("For the unseen doc:")
+print(f"P(pos): {np.exp(pos_score__unseen)}")
+print(f"P(neg): {np.exp(neg_score_unseen)}")
 
 # #test classify_nb using first 3 samples from eval_docs
-# for i in range(3):
-#     test_doc = eval_docs[i]
-#     true_label = eval_labels[i]
-#     predicted_label = classify_nb(test_doc, train_param)
-#     print(f"Sample {i+1}")
-#     print(f"True Label: {true_label}")
-#     print(f"Predicted Label: {predicted_label}")
-#     print()
+for i in range(3):
+    test_doc = eval_docs[i]
+    true_label = eval_labels[i]
+    predicted_label = classify_nb(test_doc, train_param)
+    print(f"Sample {i+1}")
+    print(f"True Label: {true_label}")
+    print(f"Predicted Label: {predicted_label}")
+    print()
 
 predict_labels_eval_docs = classify_documents(eval_docs, train_param)
 
 prediction_accuracy = accuracy(eval_labels, predict_labels_eval_docs)
-# print(f"Accuracy when evaluating the classifier on the test set: {(prediction_accuracy*100):.1f}%")
+print(f"Accuracy when evaluating the classifier on the test set: {(prediction_accuracy*100):.1f}%")
 
 #Error analysis   
 wrong_result, index_wrong_result = error_analysis(eval_docs, eval_labels, predict_labels_eval_docs, train_param)
