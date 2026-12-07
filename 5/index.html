@@ -145,15 +145,80 @@
         <img src="./media/A5_P1_e2.png">
     </div>
     <h3>
-    From the calculations, we can see that in part i, the time taken for VI is approximately linearl with the 
+    From the calculations, we can see that in part i, the time taken for VI is approximately linear with the 
     number of states |S| at about 0.006s per state. Whereas in part ii, the relationship is quadratically with 
     respect to |S|<sup>2</sup>. Hence, the answers to both parts are also different. 
     <br>
     This is due to the different ways part i and ii are computed. In part i, the time printed in console measures 
     all the iterations until convergence. Furthermore, the number of adjacent neighbours that the current states 
     can reach is at most 4. Whereas in part ii, it only measures one iteration of VI and the worst-case scenario 
-    is considered, with number of states |S| fixed by the size of gridworld. Hence, due to these differences, 
+    is considered, with number of states |S| fixed at the size of gridworld. Hence, due to these differences, 
     different answers are retrieved in both parts.
     </h3>
+
+    <h2>Problem 2 - Q-learning with simple rl</h2>
+
+    <h3>
+    a. No, VI would not be able to run on these domians because VI requires P(s'|s,a), R(s,a,s') to compute 
+    Q(s,a), which are unavailable in those domains. In addition, the number of states in these domains are huge.
+    In each iteration of VI, a complete sweep is done across all states, where each iteration's time complexity 
+    is O(|S|<sup>2</sup>|A|). Hence, doing VI in these domains would be computationally impossible.
+    <br>
+    <br>
+    In contrast, Q-learning has these features that allow it to be used on such domains: model-free, 
+    sample-based and direct learning on the optimal action-value function Q(s,a). With these features, Q-learning 
+    is able to learn directly from the observed transition samples collected when the agent interacts with 
+    the environment and then updates the Q-table using the observed next state. 
+    <br>
+    <br>
+    b. When epsilon = 0.01:
+    </h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_b1_0.01.png">
+    </div>
+    <h3>When epsilon = 0.5:</h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_b2_0.5.png">
+    </div>    
+    <h3>When epsilon = 0.99:</h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_b3_0.99.png">
+    </div>
+
+    <h3>
+    Over all the epsilon values, the cumulative rewards remain as negative and as episode number increases, 
+    it further decreases. 
+    <br>
+    At epsilon=0.01, the agent rarely takes random actions so once it finds a viable path to the goal, the agent 
+    exploits it consistently. Hence, at the end of the episodes, the cumulative rewards for Q-learning is 
+    higher than that of Random.
+    <br>
+    At epsilon=0.5, the agent explores half the time and exploits half the time, which helps it locate rewarding 
+    paths reliably during training. Hence, the cumulative rewards for Q-learning remains higher than that of 
+    Random throughout.
+    <br>
+    At epsilon=0.99, there is near constant random action selection that the agent does not learn on the Q-values. 
+    Hence, it has similar cumulative rewards to the random baseline.
+    </h3>
+
+    <div class="img-container">
+        <img src="./media/A5_P2_b4_1.png">
+    </div>   
+    <h3>
+    When epsilon = 1, the agent selects a random action 100% of the time. Even though the Q-table is still 
+    being updated in the background, the agent's behavior is completely identical to the Random agent. Hence, 
+    its cumulative reward curve matches the Random agent's performance.
+    </h3>
+ 
+    <div class="img-container">
+        <img src="./media/A5_P2_b5_0.png">
+    </div>
+    <h3>
+    When epsilon = 0, the agent selects the greedy action 100% of the time with pure exploitation and zero 
+    intentional exploration.Because all Q-values start at 0.0, the agent only explores accidentally while 
+    Q-values are tied at 0. As soon as one path gets updated, it greedily locks onto that behavior and never 
+    explores alternative paths, often failing to find the optimal route to the goal.
+    </h3>
+
 </body>
 </html>
