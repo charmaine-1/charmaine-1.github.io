@@ -66,8 +66,8 @@ def main():
         '--width',
         type=int,
         nargs="?",
-        const=4,
-        default=4,
+        const=25,
+        default=25,
         help=
         'an integer representing the number of cells for the GridWorld width')
     parser.add_argument(
@@ -75,8 +75,8 @@ def main():
         '--height',
         type=int,
         nargs="?",
-        const=4,
-        default=4,
+        const=25,
+        default=25,
         help=
         'an integer representing the number of cells for the GridWorld height')
     parser.add_argument(

@@ -70,7 +70,7 @@
         the correct policy in the last iteration before the program quits. When the gamma drops to 0.001, the program 
         terminates even before the agent is able to produce the complete policy.
         <br>
-        In Value Iteration, future rewards t steps away are discounted by gamma^t and it governs how quickly updates
+        In Value Iteration, future rewards t steps away are discounted by gamma<sup>t</sup> and it governs how quickly updates
         shrink across iterations. When gamma is very small (e.g. 0.001), the maximum change in state values converges 
         in significantly fewer iterations, way before the agent produces a complete policy. Furthermore, as gamma 
         drops, the agent becomes more myopic and sees that the future rewards became even smaller than the step cost so 
@@ -90,7 +90,7 @@
         <br>
         c. As delta decreases. the number of iterations taken to reach convergence increases. This is so because 
         convergence happens when the maximum change in state value is smaller than delta. When we have a fixed 
-        constant of gamma lower than 1, the return decays exponentially on each iteration with respect to gamma^k. 
+        constant of gamma lower than 1, the return decays exponentially on each iteration with respect to gamma<sup>t</sup>. 
         Hence, it will require more iterations for the change in state values to drop below the tighter delta 
         threshold.
         <br>
@@ -105,14 +105,55 @@
         d. ii. 
     </h3>
     <div class="img-container">
-        <img src="./media/A5_P1_d1.jpg", title="Convergence of the initial state">
+        <img src="./media/A5_P1_d1.jpg">
     </div>
     <div class="img-container">
-        <img src="./media/A5_P1_d2.png", title="Screenshot of gridworld">
+        <img src="./media/A5_P1_d2.png">
     </div>
 
     <h3>
-    e. i. 
+    e. i.  
+    </h3>
+    <div class="img-container">
+        <img src="./media/A5_P1_e1.png">
+    </div>
+
+    <h3>
+    As the number of states in the gridworld increases, the total time taken to run VI for each gridworld 
+    increases. 
+    <br>
+    <br>
+    e. ii. 
+    <br>
+    1. Computing P(s'|s,a), R(s,a,s'), V<sub>k-1</sub> and performing the arithmetic operations (addition 
+    and multiplication) each takes a constant time, giving O(1). 
+    <br>
+    2. For the summation over all possible s', it could happen at most |S| times, where |S| is the number of 
+    states in S. Hence, |S|*O(1) = O(|S|). 
+    <br>
+    3. Next, finding the maximum of all actions will take |A| times, where |A| is the total number of actions. 
+    Hence, this gives |A|*O(|S|) = O(|S||A|).
+    <br>
+    4. Lastly, to do the above for all states in S, it will take |S| times. Hence, the time complexity is 
+    O(|S||A|)*|S| = O(|S|<sup>2</sup>|A|).
+    </h3>
+
+    <h3>
+    e. iii.
+    </h3>
+    <div class="img-container">
+        <img src="./media/A5_P1_e2.png">
+    </div>
+    <h3>
+    From the calculations, we can see that in part i, the time taken for VI is approximately linearl with the 
+    number of states |S| at about 0.006s per state. Whereas in part ii, the relationship is quadratically with 
+    respect to |S|<sup>2</sup>. Hence, the answers to both parts are also different. 
+    <br>
+    This is due to the different ways part i and ii are computed. In part i, the time printed in console measures 
+    all the iterations until convergence. Furthermore, the number of adjacent neighbours that the current states 
+    can reach is at most 4. Whereas in part ii, it only measures one iteration of VI and the worst-case scenario 
+    is considered, with number of states |S| fixed by the size of gridworld. Hence, due to these differences, 
+    different answers are retrieved in both parts.
     </h3>
 </body>
 </html>
