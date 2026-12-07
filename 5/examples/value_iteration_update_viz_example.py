@@ -75,8 +75,8 @@ def main():
         '--height',
         type=int,
         nargs="?",
-        const=3,
-        default=3,
+        const=4,
+        default=4,
         help=
         'an integer representing the number of cells for the GridWorld height')
     parser.add_argument(
@@ -112,8 +112,8 @@ def main():
         '--g_loc',
         type=ast.literal_eval,
         nargs="?",
-        const=[(3, 3)],
-        default=[(3, 3)],
+        const=[(4, 4)],
+        default=[(4, 4)],
         help=
         "a list of tuples of of integer-valued coordinates where the agent will receive a large reward and enter a terminal state. Each coordinate is a location on the grid with one-indexing. For example, do -gl '[(3,3)]' , be sure to include apostrophes (unless you use Windows) or argparse will fail!"
     )
@@ -122,8 +122,8 @@ def main():
         '--l_loc',
         type=ast.literal_eval,
         nargs="?",
-        const=[(3, 2)],
-        default=[(3, 2)],
+        const=[(4, 3)],
+        default=[(4, 3)],
         help=
         "a list of tuples of of integer-valued coordinates where the agent will receive a large negative reward and enter a terminal state. Each coordinate is a location on the grid with one-indexing. For example, do -ll '[(3,2)]' , be sure to include apostrophes (unless you use Windows) or argparse will fail!"
     )
@@ -132,8 +132,8 @@ def main():
         '--Walls',
         type=ast.literal_eval,
         nargs="?",
-        const=[(2, 2)],
-        default=[(2, 2)],
+        const=[(1, 2)],
+        default=[(1, 2)],
         help=
         "a list of tuples of of integer-valued coordinates where there are 'walls' that the agent can't transition into. Each coordinate is a location on the grid with one-indexing. For example, do -W '[(3,2)]' , be sure to include apostrophes (unless you use Windows) or argparse will fail!"
     )

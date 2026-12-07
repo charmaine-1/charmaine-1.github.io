@@ -56,15 +56,38 @@
 
     <h2>Problem 1 - value iteration in simple rl</h2>
 
-    <!-- <h3>Here is the sanity check result for score_doc_label:</h3>
+    <h3>a. The following picture is the screenshot of the girdworld.</h3>
     
     <div class="img-container">
-        <img src="./media/Sanity Check 1 & 2.png">
+        <img src="./media/A5_P1a.png">
     </div>
 
-    <h3 style="text-align: center;">Passed all sanity checks!</h3>
-
-    <br> -->
+    <h3>
+        b. i. When the discount-factor value decreases from 0.9 to 0.001, I observed that the agent does not take 
+        shortest path to the goal. When gamma is 0.9 and 0.7, the agent is able to pass alongside the wall and 
+        avoid the lava to navigate from the starting position (1, 1) to the goal position (4, 4), producing a complete 
+        policy that gives the shortest path. However, when gamma further drops to 0.1, the agent is only able to produce 
+        the correct policy in the last iteration before the program quits. When the gamma drops to 0.001, the program 
+        terminates even before the agent is able to produce the complete policy.
+        <br>
+        In Value Iteration, future rewards t steps away are discounted by gamma^t and it governs how quickly updates
+        shrink across iterations. When gamma is very small (e.g. 0.001), the maximum change in state values converges 
+        in significantly fewer iterations, way before the agent produces a complete policy. Furthermore, as gamma 
+        drops, the agent becomes more myopic and sees that the future rewards became even smaller than the step cost so 
+        the agent would choose to stay at current state instead of moving towards the goal.
+        <br>
+        <br>
+        b. ii. Yes, the Value Iteration (VI) converges in roughly 8 - 9 iterations, with the arrows stabilizing 
+        within the first few iterations. The VI converges beacuse each step costs -0.1 so it the agent will try to find 
+        an optimal path that reaches the goal or lava(either of the terminal state) in as few steps as possible such that 
+        the reward will not further reduce. Hence, there is convergence even when gamma = 1.
+        <br>
+        For the VI to not converge, we can surround the starting position will walls at (1, 2) and (2, 1) for instance. 
+        By doing so, the maximum change in state values will be 0.1, which will always be greater than delta (0.0001) 
+        no matter what. Hence, the program will terminate automatically when it reaches the maximum number of iterations 
+        without actually converging.
+    </h3>
+    <br>
 
 </body>
 </html>
