@@ -122,8 +122,8 @@ def main():
         '--l_loc',
         type=ast.literal_eval,
         nargs="?",
-        const=[(4, 3)],
-        default=[(4, 3)],
+        const=[],
+        default=[],
         help=
         "a list of tuples of of integer-valued coordinates where the agent will receive a large negative reward and enter a terminal state. Each coordinate is a location on the grid with one-indexing. For example, do -ll '[(3,2)]' , be sure to include apostrophes (unless you use Windows) or argparse will fail!"
     )
@@ -132,8 +132,8 @@ def main():
         '--Walls',
         type=ast.literal_eval,
         nargs="?",
-        const=[(1, 2)],
-        default=[(1, 2)],
+        const=[(1, 2), (2, 1), (2, 2)],
+        default=[(1, 2), (2, 1), (2, 2)],
         help=
         "a list of tuples of of integer-valued coordinates where there are 'walls' that the agent can't transition into. Each coordinate is a location on the grid with one-indexing. For example, do -W '[(3,2)]' , be sure to include apostrophes (unless you use Windows) or argparse will fail!"
     )

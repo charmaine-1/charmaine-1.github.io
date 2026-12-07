@@ -56,7 +56,7 @@
 
     <h2>Problem 1 - value iteration in simple rl</h2>
 
-    <h3>a. The following picture is the screenshot of the girdworld.</h3>
+    <h3>a. The following picture is the screenshot of the gridworld.</h3>
     
     <div class="img-container">
         <img src="./media/A5_P1a.png">
@@ -86,8 +86,33 @@
         By doing so, the maximum change in state values will be 0.1, which will always be greater than delta (0.0001) 
         no matter what. Hence, the program will terminate automatically when it reaches the maximum number of iterations 
         without actually converging.
+        <br>
+        <br>
+        c. As delta decreases. the number of iterations taken to reach convergence increases. This is so because 
+        convergence happens when the maximum change in state value is smaller than delta. When we have a fixed 
+        constant of gamma lower than 1, the return decays exponentially on each iteration with respect to gamma^k. 
+        Hence, it will require more iterations for the change in state values to drop below the tighter delta 
+        threshold.
+        <br>
+        <br>
+        d. i. No, at states where the agent cannot reach, the value is not zero. For example, at the start position 
+        (1, 1), the value starts at -0.1 and continues to decrease as number of iterations decrease. This is so 
+        beacuse it is blocked by the three walls at (1, 2), (2, 1) and (2, 2), preventing the start position to 
+        receive positive reward from the goal. Meanwhile, the step costs of -0.1 in each iteration accumulates 
+        with a discount factor of 0.95, making the value to be negative.
+        <br>
+        <br>
+        d. ii. 
     </h3>
-    <br>
+    <div class="img-container">
+        <img src="./media/A5_P1_d1.jpg", title="Convergence of the initial state">
+    </div>
+    <div class="img-container">
+        <img src="./media/A5_P1_d2.png", title="Screenshot of gridworld">
+    </div>
 
+    <h3>
+    e. i. 
+    </h3>
 </body>
 </html>
