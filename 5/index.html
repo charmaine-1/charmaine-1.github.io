@@ -111,9 +111,7 @@
         <img src="./media/A5_P1_d2.png">
     </div>
 
-    <h3>
-    e. i.  
-    </h3>
+    <h3>e. i. </h3>
     <div class="img-container">
         <img src="./media/A5_P1_e1.png">
     </div>
@@ -137,6 +135,8 @@
     4. Lastly, to do the above for all states in S, it will take |S| times. Hence, the time complexity is 
     O(|S||A|)*|S| = O(|S|<sup>2</sup>|A|).
     </h3>
+
+    <br>
 
     <h3>
     e. iii.
@@ -176,10 +176,16 @@
     <div class="img-container">
         <img src="./media/A5_P2_b1_0.01.png">
     </div>
+
+    <br>
+
     <h3>When epsilon = 0.5:</h3>
     <div class="img-container">
         <img src="./media/A5_P2_b2_0.5.png">
     </div>    
+
+    <br>
+
     <h3>When epsilon = 0.99:</h3>
     <div class="img-container">
         <img src="./media/A5_P2_b3_0.99.png">
@@ -201,24 +207,121 @@
     Hence, it has similar cumulative rewards to the random baseline.
     </h3>
 
-    <div class="img-container">
-        <img src="./media/A5_P2_b4_1.png">
-    </div>   
     <h3>
-    When epsilon = 1, the agent selects a random action 100% of the time. Even though the Q-table is still 
+    b. i. When epsilon = 1, the agent selects a random action 100% of the time. Even though the Q-table is still 
     being updated in the background, the agent's behavior is completely identical to the Random agent. Hence, 
     its cumulative reward curve matches the Random agent's performance.
     </h3>
- 
     <div class="img-container">
-        <img src="./media/A5_P2_b5_0.png">
-    </div>
+        <img src="./media/A5_P2_b4_1.png">
+    </div>   
+
+    <br>
+
     <h3>
-    When epsilon = 0, the agent selects the greedy action 100% of the time with pure exploitation and zero 
+    b. ii. When epsilon = 0, the agent selects the greedy action 100% of the time with pure exploitation and zero 
     intentional exploration.Because all Q-values start at 0.0, the agent only explores accidentally while 
     Q-values are tied at 0. As soon as one path gets updated, it greedily locks onto that behavior and never 
     explores alternative paths, often failing to find the optimal route to the goal.
+    </h3> 
+    <div class="img-container">
+        <img src="./media/A5_P2_b5_0.png">
+    </div>
+
+    <br>
+    <br>
+    
+    <h3>c. </h3>
+
+    <br>
+
+    <h3>When alpha = 0.01:</h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_c1_0.01.png">
+    </div>
+
+    <br>
+
+    <h3>When alpha = 0.5:</h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_c2_0.5.png">
+    </div>
+
+    <br>
+
+    <h3>When alpha = 0.99:</h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_c3_0.99.png">
+    </div>
+
+    <h3>
+    As alpha increases from 0.01 to 0.99, the cumulative rewards for Q-learning start below that of the 
+    random baseline and increase with alpha to become less negative than the random baseline. This occurs 
+    because a higher learning rate gives greater weight to the temporal difference target, allowing the agent 
+    to incorporate observed goal rewards, lava and step penalties, and future value estimates much faster 
+    across the episodes. Consequently, Q-values update quickly enough to guide the agent toward the goal in 
+    fewer steps, reducing the -0.1 step cost accumulated over time as compared to wandering randomly.   
     </h3>
 
+    <br>
+    <br>
+
+    <h3>d. </h3>
+
+    <br>
+
+    <h3>Under uniform exploration scheme:</h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_d1_uniform.png">
+    </div>
+
+    <br>
+
+    <h3>Under softmax exploration scheme:</h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_d2_softmax.png">
+    </div>
+
+    <h3>
+    In both cases, cumulative reward remains negative due to the step cost accumulation while Q-learning 
+    outperforms the Random agent once it learns routes to the goal and avoids lava. Under uniform exploration, 
+    the agent acts greedily most of the time and selects uniformly among all actions when exploring.
+    Hence, in uniform exploration, the agent will commit steadily to learned paths once discovered. Whereas 
+    under softmax exploration, action selection is weighted by relative Q-values rather than uniform random 
+    choice, biasing exploration toward higher-valued actions. So in such cases when Q-values are small or 
+    similar, the uniform exploration will limit wasted steps and thus, achieving a less negative cumulative 
+    reward than the softmax exploration in the end.
+    </h3>
+
+    <br>
+    <br>
+
+    <h3>
+    e. Annealing gradually reduces the epsilon over time instead of keeping it constant. This helps learning 
+    because the agent needs enough early exploration to discover the goal and avoid lava/walls while Q-values 
+    are still initializing, but once value estimates propagate and stabilize, continuing to explore randomly 
+    incurs unnecessary step costs and hazard penalties. When toggling annealing on in the visualizer, the agent 
+    exhibits more exploratory movement initially and settles into more direct, consistent goal-reaching 
+    behavior later in training, resulting in a smoother and flatter cumulative reward compared to keeping
+    epsilon fixed. 
+    </h3>
+
+    <br>
+    <br>
+    
+    <h3>f. </h3>
+    <div class="img-container">
+        <img src="./media/A5_P2_e.png">
+    </div>
+
+    <h3>
+    Surrounding the starting state (1, 1) with walls at (1, 2) and (2, 1) completely traps the agent in its 
+    initial cell. On the cumulative reward graph, the Q-learning and Random curves overlap completely. This 
+    happens because every action rebounds off the surrounding walls and grid boundaries, keeping the agent 
+    permanently at (1, 1). SInce the agent will never reach the goal or a terminal lava state, every episode 
+    runs the full 200-step limit and accumulates -0.1 per step. Since all actions yield the exact same 
+    self-loop transition and reward, the learned Q-values cannot improve the agent's behavior over the random 
+    baseline.
+    </h3>
 </body>
 </html>
